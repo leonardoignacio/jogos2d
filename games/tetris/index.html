@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tetrix - RetroArcade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                        },
+                        neon: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Desabilitar zoom e seleção em mobile para melhorar controles */
+        body {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .control-btn {
+            transition: transform 0.05s;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white overflow-hidden">
+
+    <nav class="w-full glass-card fixed top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='../../index.html'">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-tr from-brand-500 to-neon rounded-lg flex items-center justify-center text-white font-bold">
+                        R</div>
+                    <span class="font-bold text-xl tracking-tight text-white">RetroArcade</span>
+                </div>
+                <div>
+                    <a href="../../index.html"
+                        class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Sair</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 pb-4 px-2 flex flex-col items-center justify-start w-full max-w-lg mx-auto h-[100dvh]">
+
+        <div class="flex justify-between w-full max-w-[320px] mb-2 px-2">
+            <div class="text-white font-bold">Score: <span id="score" class="text-neon">0</span></div>
+            <div class="text-white font-bold">Lines: <span id="lines" class="text-brand-500">0</span></div>
+        </div>
+
+        <!-- Container do Jogo -->
+        <div class="relative p-1 glass-card rounded-lg">
+            <canvas id="tetris" width="240" height="400"
+                class="bg-slate-800 rounded border border-slate-700 block shadow-2xl"></canvas>
+
+            <!-- Overlay de Start/Game Over -->
+            <div id="overlay"
+                class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center rounded z-10">
+                <h1 id="overlay-title" class="text-4xl font-bold text-white mb-2 tracking-widest">TETRIX</h1>
+                <p id="overlay-subtitle" class="text-slate-400 mb-6 text-sm">Toque para começar</p>
+                <button onclick="startGame()"
+                    class="px-8 py-3 bg-gradient-to-r from-brand-600 to-neon text-white font-bold rounded-full shadow-lg shadow-neon/50 animate-pulse">
+                    JOGAR
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles Mobile -->
+        <div class="w-full max-w-[340px] mt-4 grid grid-cols-3 gap-2 h-32">
+            <!-- Esquerda -->
+            <button
+                class="control-btn glass-card rounded-xl flex items-center justify-center text-white text-3xl active:bg-slate-700"
+                id="btn-left">
+                ⬅️
+            </button>
+
+            <!-- Girar e Baixar (Coluna Central) -->
+            <div class="grid grid-rows-2 gap-2 h-full">
+                <button
+                    class="control-btn glass-card rounded-xl flex items-center justify-center text-white text-2xl active:bg-slate-700"
+                    id="btn-rotate">
+                    🔄
+                </button>
+                <button
+                    class="control-btn glass-card rounded-xl flex items-center justify-center text-white text-2xl active:bg-slate-700"
+                    id="btn-down">
+                    ⬇️
+                </button>
+            </div>
+
+            <!-- Direita -->
+            <button
+                class="control-btn glass-card rounded-xl flex items-center justify-center text-white text-3xl active:bg-slate-700"
+                id="btn-right">
+                ➡️
+            </button>
+        </div>
+
+        <!-- Controles Desktop Info -->
+        <div class="hidden md:block mt-4 text-center text-slate-500 text-sm">
+            <p>Use as setas do teclado para jogar.</p>
+            <p>⬆️ Girar | ⬇️ Acelerar</p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

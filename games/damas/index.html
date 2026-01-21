@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damas - RetroArcade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                        },
+                        neon: '#a855f7',
+                        boardDark: '#475569', // Slate 600
+                        boardLight: '#cbd5e1', // Slate 300
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .checker-piece {
+            transition: all 0.2s;
+        }
+
+        .selected-piece {
+            box-shadow: 0 0 15px #a855f7, 0 0 5px white;
+            /* Neon Glow */
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        .valid-move {
+            background-color: rgba(168, 85, 247, 0.4) !important;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .valid-move::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <nav class="w-full glass-card fixed top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer"
+                    onclick="window.location.href='../../index.html'">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-tr from-brand-500 to-neon rounded-lg flex items-center justify-center text-white font-bold">
+                        R</div>
+                    <span class="font-bold text-xl tracking-tight text-white">RetroArcade</span>
+                </div>
+                <div>
+                    <a href="../../index.html"
+                        class="text-slate-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Voltar
+                        ao Menu</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-24 pb-8 px-4 flex flex-col items-center justify-start">
+
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-white mb-2">Damas</h1>
+            <div id="turn-indicator"
+                class="inline-block px-4 py-1 rounded-full bg-slate-800 border border-slate-600 text-sm font-bold text-white mb-2">
+                Vez das: <span id="current-player-text" class="text-red-400">Vermelhas</span>
+            </div>
+        </div>
+
+        <div class="glass-card p-2 md:p-3 rounded-xl shadow-2xl">
+            <div id="checkers-board"
+                class="grid grid-cols-8 gap-0 border-4 border-slate-700 w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] md:w-[480px] md:h-[480px]">
+                <!-- Tabuleiro Gerado via JS -->
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-col items-center gap-2">
+            <button onclick="resetGame()"
+                class="px-6 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold transition-all border border-slate-700">
+                Reiniciar Tabuleiro
+            </button>
+            <p class="text-slate-500 text-xs max-w-xs text-center">Toque na peça para selecionar, toque na casa
+                iluminada para mover.</p>
+        </div>
+
+    </main>
+
+    <footer class="glass-card border-t border-slate-800 mt-auto py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">
+                &copy; 2024 RetroArcade.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
